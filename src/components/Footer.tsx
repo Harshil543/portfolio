@@ -13,7 +13,7 @@ export function Footer() {
               Harshil Sondagar
             </h3>
             <p className="font-display text-sm text-ash mt-1">
-              Full Stack Developer
+              Forward Deployed &amp; Full Stack Engineer
             </p>
           </div>
 

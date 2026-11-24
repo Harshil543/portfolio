@@ -1,37 +1,63 @@
 import { useEffect, useRef } from 'react';
 import { SectionNumber } from '@/components/SectionNumber';
 import { StaggeredTextReveal } from '@/components/StaggeredTextReveal';
+import { formatExperienceDuration } from '@/lib/experience';
 
 interface ExperienceBlock {
   role: string;
   company?: string;
+  logo?: string;
+  logoAlt?: string;
   period: string;
   duration: string;
   description: string;
   achievements: string[];
   image: string;
   figLabel: string;
+  yearStamp: string;
   reversed: boolean;
 }
 
 const EXPERIENCES: ExperienceBlock[] = [
   {
+    role: 'FORWARD DEPLOYED ENGINEER — AI AGENTS & FULL STACK',
+    company: 'CLIMATY.AI',
+    logo: '/images/climaty-logo.svg',
+    logoAlt: 'Climaty.ai logo',
+    period: 'Sep 2026 — Present',
+    duration: formatExperienceDuration(2026, 8),
+    description:
+      'Operating as a Forward Deployed Engineer building a production agentic platform, Python & FastAPI backend services, autonomous AI agents, Model Context Protocol (MCP) integrations, and AI-powered social listening products. Bridging rapid AI-accelerated development with scalable cloud infrastructure.',
+    achievements: [
+      'Architected and shipped a Python & FastAPI multi-agent agentic platform with Pydantic validation, autonomous AI agents, and MCP servers for tool orchestration',
+      'Built AI-driven social listening products powered by Apify extraction pipelines, async Python services, and MongoDB for real-time brand intelligence',
+      'Deployed scalable containerized FastAPI microservices and agent runtimes on GCP Cloud Run with low-latency serverless execution',
+      'Accelerated end-to-end engineering velocity using Claude, Claude Code, and AI-native development workflows to ship fast in production',
+      'Collaborated directly in forward-deployed product cycles from rapid prototyping through scalable full-stack deployment',
+    ],
+    image: '/images/exp-climaty.jpg',
+    figLabel: 'FIG. 1 — CLIMATY.AI WORKSPACE',
+    yearStamp: '2026',
+    reversed: false,
+  },
+  {
     role: 'FULL STACK DEVELOPER',
     company: 'GTCSYS',
-    period: 'May 2024 — Present',
-    duration: '2 Year',
+    period: 'May 2024 — Aug 2026',
+    duration: formatExperienceDuration(2024, 4, { year: 2026, monthIndex: 7 }),
     description:
       'Contributing to development of production-grade web apps across real estate, healthcare, SaaS, and fintech domains. Building scalable backend services, responsive frontends, and cloud infrastructure.',
     achievements: [
-      'Developed scalable backend services and REST APIs using Node.js, NestJS, PostgreSQL',
+      'Developed scalable backend services and REST APIs using Node.js, NestJS, FastAPI, and PostgreSQL',
       'Built responsive, SEO-friendly web applications with React.js, Next.js, TypeScript',
       'Implemented authentication systems, role-based access control, workflow automation',
       'Integrated payment gateways, cloud storage, and third-party APIs',
       'Deployed on AWS (EC2, S3, Lambda) with CI/CD pipelines',
     ],
     image: '/images/exp-gtcsys.jpg',
-    figLabel: 'FIG. 1 — GTCSYS WORKSPACE',
-    reversed: false,
+    figLabel: 'FIG. 2 — GTCSYS WORKSPACE',
+    yearStamp: '2024',
+    reversed: true,
   },
   {
     role: 'FREELANCE FULL STACK DEVELOPER',
@@ -42,13 +68,14 @@ const EXPERIENCES: ExperienceBlock[] = [
     achievements: [
       'Delivered web and mobile applications end-to-end',
       'Built responsive frontends with React.js, Next.js, TypeScript',
-      'Developed backend services with Node.js, Express.js, PostgreSQL, MongoDB',
+      'Developed backend services with Node.js, Express.js, FastAPI, PostgreSQL, and MongoDB',
       'Built React Native apps for Android and iOS',
       'Managed cloud deployment, hosting, and production support',
     ],
     image: '/images/exp-freelance.jpg',
-    figLabel: 'FIG. 2 — FREELANCE WORKSPACE',
-    reversed: true,
+    figLabel: 'FIG. 3 — FREELANCE WORKSPACE',
+    yearStamp: '2023',
+    reversed: false,
   },
 ];
 
@@ -97,16 +124,27 @@ function ExperienceBlockComponent({ exp }: { exp: ExperienceBlock }) {
       </div>
 
       {exp.company && (
-        <h3
-          className="font-display font-bold text-pure-black uppercase"
-          style={{
-            fontSize: 'clamp(28px, 3.5vw, 42px)',
-            lineHeight: 1.0,
-            letterSpacing: '-0.02em',
-          }}
-        >
-          {exp.company}
-        </h3>
+        <div className="flex flex-wrap items-center gap-4">
+          <h3
+            className="font-display font-bold text-pure-black uppercase"
+            style={{
+              fontSize: 'clamp(28px, 3.5vw, 42px)',
+              lineHeight: 1.0,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            {exp.company}
+          </h3>
+          {exp.logo && (
+            <div className="inline-flex items-center bg-[#0A0A0A] border border-lead px-3.5 py-2">
+              <img
+                src={exp.logo}
+                alt={exp.logoAlt || exp.company}
+                className="h-5 w-auto object-contain"
+              />
+            </div>
+          )}
+        </div>
       )}
 
       {!exp.company && (
@@ -182,7 +220,7 @@ function ExperienceBlockComponent({ exp }: { exp: ExperienceBlock }) {
         <div className="flex items-start">
           <div className="w-px h-8 bg-ash" style={{ opacity: 0.15 }} />
           <span className="font-mono text-[10px] text-ash ml-1" style={{ opacity: 0.15 }}>
-            S: 2024
+            S: {exp.yearStamp}
           </span>
         </div>
       </div>

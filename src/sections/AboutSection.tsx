@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { SectionNumber } from '@/components/SectionNumber';
 import { StaggeredTextReveal } from '@/components/StaggeredTextReveal';
-
-const STATS = [
-  { value: '3+', label: 'Years Experience' },
-  { value: '10+', label: 'Projects Delivered' },
-  { value: '4+', label: 'Domains Worked' },
-];
+import { getDynamicExperienceYears } from '@/lib/experience';
 
 export function AboutSection() {
+  const experienceYears = getDynamicExperienceYears();
+  const stats = [
+    { value: `${experienceYears}+`, label: 'Years Experience' },
+    { value: '11+', label: 'Projects Delivered' },
+    { value: '5+', label: 'Domains Worked' },
+  ];
   const sectionRef = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -149,16 +150,16 @@ export function AboutSection() {
               style={{ opacity: 0, transform: 'translateY(30px)' }}
             >
               <p className="font-display text-pure-white leading-relaxed" style={{ fontSize: 'clamp(16px, 1.2vw, 18px)' }}>
-                I'm Harshil Sondagar, a Full Stack Developer with a passion for crafting production-grade web applications. With expertise spanning React, Node.js, and cloud architecture, I bring ideas to life through clean code and thoughtful design.
+                I'm Harshil Sondagar, a Forward Deployed &amp; Full Stack Engineer with {experienceYears}+ years of experience building production-grade web applications, agentic platforms, and autonomous AI systems. Spanning Python, FastAPI, AI agents, MCP integrations, React, Node.js, MongoDB, and cloud architecture on GCP &amp; AWS, I ship reliable software rapidly using Claude and modern AI-accelerated workflows.
               </p>
               <p className="font-display text-pure-white leading-relaxed mt-4" style={{ fontSize: 'clamp(16px, 1.2vw, 18px)' }}>
-                Currently at GTCSYS, I develop scalable solutions across real estate, healthcare, SaaS, and fintech domains. Every project is an opportunity to push boundaries and deliver excellence.
+                Currently at Climaty.ai, I engineer an agentic platform with Python, FastAPI, AI-powered social listening products, Model Context Protocol (MCP) servers, Apify data pipelines, and containerized services on GCP Cloud Run — building on prior experience across real estate, healthcare, SaaS, and fintech domains.
               </p>
             </div>
 
             {/* Stats */}
             <div ref={statsRef} className="mt-10 flex flex-wrap items-center gap-6 lg:gap-8">
-              {STATS.map((stat, i) => (
+              {stats.map((stat, i) => (
                 <div key={i} className="flex items-center gap-6 lg:gap-8">
                   <div
                     className="stat-item transition-all duration-700"
@@ -172,7 +173,7 @@ export function AboutSection() {
                       {stat.label}
                     </div>
                   </div>
-                  {i < STATS.length - 1 && (
+                  {i < stats.length - 1 && (
                     <div className="w-px h-10 bg-lead hidden sm:block" />
                   )}
                 </div>

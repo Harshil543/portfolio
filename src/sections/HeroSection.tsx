@@ -118,7 +118,7 @@ export function HeroSection() {
               letterSpacing: '0.2em',
             }}
           >
-            FULL STACK DEVELOPER
+            FORWARD DEPLOYED &amp; FULL STACK ENGINEER
           </p>
         </div>
 

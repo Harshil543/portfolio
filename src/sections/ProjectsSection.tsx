@@ -16,36 +16,46 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     number: "01",
+    name: "Agentic Platform & Social Listening Suite",
+    category: "Climaty.ai · Agentic Platform & MCP",
+    description:
+      "Built a Python & FastAPI multi-agent agentic platform featuring autonomous AI agent workflows, Pydantic-validated APIs, and Model Context Protocol (MCP) integrations for real-time social listening and brand intelligence. Orchestrated large-scale social and web extraction pipelines using Apify, stored structured analytics in MongoDB, and deployed serverless agent workloads on GCP Cloud Run — delivered at high speed using Claude-assisted engineering.",
+    tags: ["Python", "FastAPI", "Agentic Platform", "AI Agents", "MCP", "GCP Cloud Run", "Apify", "MongoDB", "Claude"],
+    image: "/images/proj-climaty-agents.jpg",
+    reversed: false
+  },
+  {
+    number: "02",
     name: "Real Estate Discovery Platform",
     category: "Property Marketplace",
     description:
       "A web platform for property discovery, interactive mapping, and real-estate insights. Built scalable backend APIs, property management workflows, and user-centric search experiences.",
     tags: ["Next.js", "NestJS", "PostgreSQL", "AWS"],
     image: "/images/proj-1.png",
-    reversed: false
+    reversed: true
   },
   {
-    number: "02",
+    number: "03",
     name: "Property Auction & Valuation Platform",
     category: "PropTech Solution",
     description:
       "A bidding-focused real-estate platform featuring transparent deal tracking, auction workflows, and AI-powered property valuation. Developed business logic, notifications, and scalable backend services.",
     tags: ["Next.js", "NestJS", "PostgreSQL", "Notifications"],
     image: "/images/proj-2.jpeg",
-    reversed: true
+    reversed: false
   },
   {
-    number: "03",
+    number: "04",
     name: "Commercial Real Estate SaaS",
     category: "Multi-Tenant Platform",
     description:
       "Built a multi-tenant SaaS platform with role-based access control, user management, and business workflow automation. Developed scalable APIs and database architecture for enterprise users.",
     tags: ["Next.js", "NestJS", "PostgreSQL", "AWS"],
     image: "/images/proj-3.png",
-    reversed: false
+    reversed: true
   },
   {
-    number: "04",
+    number: "05",
     name: "AURIX AUTO",
     category:
       "Multi-Tenant Automotive Marketplace & Dealer Management Platform",
@@ -53,40 +63,40 @@ const PROJECTS: Project[] = [
       "Built a SaaS-based automotive marketplace where dealerships receive dedicated subdomain portals to manage inventory, staff, and operations. Developed a centralized marketplace aggregating vehicle listings from multiple dealers, featuring role-based access control, vehicle management, dealer profiles, and lead generation workflows.",
     tags: ["Next.js", "NestJS", "PostgreSQL", "Multi-Tenant SaaS"],
     image: "/images/proj-4.jpeg",
-    reversed: true
+    reversed: false
   },
   {
-    number: "05",
+    number: "06",
     name: "Bullit - Financial Services Platform",
     category: "FinTech Web & Mobile Ecosystem",
     description:
       "Developed a cross-platform fintech solution consisting of web and mobile applications. Built user onboarding workflows, financial dashboards, REST API integrations, account management features, and responsive user experiences across Android, iOS, and web platforms.",
     tags: ["React Native", "Next.js", "REST API", "FinTech"],
     image: "/images/proj-5.png",
-    reversed: false
+    reversed: true
   },
   {
-    number: "06",
+    number: "07",
     name: "Huntlocally",
     category: "Business Listings & Lead Generation Platform",
     description:
       "Developed a business discovery platform enabling companies to create detailed profiles, generate customer leads, and manage online visibility. Implemented advanced search, business listings, reviews, ratings, authentication, and responsive user experiences.",
     tags: ["Next.js", "Node.js", "PostgreSQL", "Lead Generation"],
     image: "/images/proj-6.jpeg",
-    reversed: true
+    reversed: false
   },
   {
-    number: "07",
+    number: "08",
     name: "Wearable Device Data Platform",
     category: "IoT & HealthTech Platform",
     description:
       "Engineered backend services for a wearable technology platform, enabling secure device integration, real-time biometric data processing, user management, and scalable APIs supporting connected mobile experiences.",
     tags: ["Node.js", "PostgreSQL", "IoT", "HealthTech"],
     image: "/images/proj-7.jpeg",
-    reversed: false
+    reversed: true
   },
   {
-    number: '08',
+    number: '09',
     name: 'Dance Performance Analytics',
     category: 'DanceTech Mobile Application',
     description:
@@ -98,10 +108,10 @@ const PROJECTS: Project[] = [
       'SportsTech'
     ],
     image: '/images/proj-8.jpeg',
-    reversed: true,
+    reversed: false,
   },
   {
-    number: '09',
+    number: '10',
     name: 'Vishwa Furniture – Bespoke Interior & Furniture',
     category: 'Bespoke Interior & Furniture Showcase Website',
     description:
@@ -113,10 +123,10 @@ const PROJECTS: Project[] = [
       'UI/UX'
     ],
     image: '/images/proj-9.jpeg',
-    reversed: false,
+    reversed: true,
   },
   {
-    number: '10',
+    number: '11',
     name: 'Automotive Parts Inventory Platform',
     category: 'Inventory & Warehouse Management System',
     description:
@@ -128,7 +138,7 @@ const PROJECTS: Project[] = [
       'Barcode Management'
     ],
     image: '/images/proj-10.jpeg',
-    reversed: true,
+    reversed: false,
   }
 ];
 

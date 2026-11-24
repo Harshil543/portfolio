@@ -25,8 +25,8 @@ const SKILL_CATEGORIES = [
         <rect x="14" y="14" width="7" height="7" rx="1" />
       </svg>
     ),
-    count: '9 technologies',
-    tags: ['React.js', 'Next.js', 'Vue.js', 'Node.js', 'NestJS', 'Express.js', 'FastAPI', 'React Native', 'Tailwind CSS'],
+    count: '10 technologies',
+    tags: ['FastAPI', 'Pydantic', 'React.js', 'Next.js', 'Vue.js', 'Node.js', 'NestJS', 'Express.js', 'React Native', 'Tailwind CSS'],
   },
   {
     name: 'Databases',
@@ -38,27 +38,27 @@ const SKILL_CATEGORIES = [
       </svg>
     ),
     count: '4 technologies',
-    tags: ['PostgreSQL', 'MongoDB'],
+    tags: ['MongoDB', 'PostgreSQL', 'MySQL', 'GraphQL'],
   },
   {
-    name: 'Cloud & DevOps',
+    name: 'Cloud, Data & DevOps',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" strokeWidth="1.5">
         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
       </svg>
     ),
-    count: '5 technologies',
-    tags: ['AWS EC2', 'AWS S3', 'Lambda', 'Docker', 'CI/CD'],
+    count: '6 technologies',
+    tags: ['GCP Cloud Run', 'Apify', 'AWS EC2 & S3', 'AWS Lambda', 'Docker', 'CI/CD'],
   },
   {
-    name: 'AI Development',
+    name: 'AI Agents & Engineering',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" strokeWidth="1.5">
         <path d="M12 2l2.4 4.8L20 8l-3.6 3.6L17.6 18 12 15.2 6.4 18l1.2-6.4L4 8l5.6-1.2z" />
       </svg>
     ),
-    count: '6 tools',
-    tags: ['Cursor', 'Lovable', 'ChatGPT', 'GitHub Copilot', 'Claude', 'Windsurf'],
+    count: '6 tools & systems',
+    tags: ['Agentic Platforms', 'AI Agents', 'MCP Servers', 'Claude / Claude Code', 'Cursor', 'GitHub Copilot'],
   },
   {
     name: 'Core Skills',
@@ -69,7 +69,7 @@ const SKILL_CATEGORIES = [
       </svg>
     ),
     count: '7 areas',
-    tags: ['REST APIs', 'WebSocket', 'Auth & AuthZ', 'Responsive Design', 'Agile', 'Problem Solving', 'Git'],
+    tags: ['Forward Deployed Eng.', 'Social Listening', 'Async Python & APIs', 'REST & MCP APIs', 'WebSocket', 'Auth & AuthZ', 'Git'],
   },
 ];
 
@@ -139,14 +139,14 @@ export function SkillsSection() {
               }}
             >
               <StateRevealHover
-                className="h-36 lg:h-40 cursor-pointer"
+                className="h-48 lg:h-48 cursor-pointer"
                 panelClassName="bg-[#151515]"
                 revealContent={
-                  <div className="p-6 flex flex-wrap content-center gap-2 h-full">
+                  <div className="p-5 flex flex-wrap content-center gap-2 h-full">
                     {cat.tags.map((tag, j) => (
                       <span
                         key={j}
-                        className="border border-lead px-3 py-1.5 font-mono text-pure-white"
+                        className="border border-lead px-2.5 py-1 font-mono text-pure-white"
                         style={{ fontSize: '11px' }}
                       >
                         {tag}
