@@ -5,22 +5,46 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'sans-serif'],
+        display: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'sans-serif'],
+        serif: ['"Instrument Serif"', '"New York"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', '"SF Mono"', 'monospace'],
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'in-out-soft': 'cubic-bezier(0.65, 0, 0.35, 1)',
       },
       colors: {
-        ink: '#0A0A0A',
-        canvas: '#F5F5F0',
-        steel: '#1A1A1A',
-        lead: '#2A2A2A',
-        ash: '#8A8A8A',
-        parchment: '#E8E8E0',
-        highlight: '#D4AF37',
-        'cyan-trace': '#00B4D8',
-        'pure-white': '#FFFFFF',
+        /* Semantic tokens → CSS variables in index.css */
+        bg: { DEFAULT: 'rgb(var(--c-bg) / <alpha-value>)', 2: 'rgb(var(--c-bg-2) / <alpha-value>)' },
+        surface: {
+          DEFAULT: 'rgb(var(--c-surface) / <alpha-value>)',
+          2: 'rgb(var(--c-surface-2) / <alpha-value>)',
+          3: 'rgb(var(--c-surface-3) / <alpha-value>)',
+        },
+        fg: {
+          DEFAULT: 'rgb(var(--c-fg) / <alpha-value>)',
+          2: 'rgb(var(--c-fg-2) / <alpha-value>)',
+          3: 'rgb(var(--c-fg-3) / <alpha-value>)',
+          4: 'rgb(var(--c-fg-4) / <alpha-value>)',
+        },
+        accent: {
+          DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
+          2: 'rgb(var(--c-accent-2) / <alpha-value>)',
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        ice: 'rgb(var(--c-ice) / <alpha-value>)',
+        success: 'rgb(var(--c-success) / <alpha-value>)',
+        /* Legacy names remapped onto the new palette */
+        ink: 'rgb(var(--c-bg) / <alpha-value>)',
+        steel: 'rgb(var(--c-surface-2) / <alpha-value>)',
+        lead: 'rgb(var(--c-surface-3) / <alpha-value>)',
+        ash: 'rgb(var(--c-fg-3) / <alpha-value>)',
+        'ash-dark': 'rgb(var(--c-fg-4) / <alpha-value>)',
+        highlight: 'rgb(var(--c-accent) / <alpha-value>)',
+        'cyan-trace': 'rgb(var(--c-ice) / <alpha-value>)',
+        'pure-white': 'rgb(var(--c-fg) / <alpha-value>)',
         'pure-black': '#000000',
-        'light-border': '#D0D0C8',
-        'ash-dark': '#6A6A6A',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -41,10 +65,6 @@ module.exports = {
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",

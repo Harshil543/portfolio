@@ -12,26 +12,35 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [scrollPercent, setScrollPercent] = useState(0);
   const { scrollTo } = useLocomotive();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 100);
 
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0) {
+        setScrollPercent(Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100))));
+      }
+
       // Determine active section
       const sections = ['about', 'skills', 'experience', 'projects', 'education', 'contact'];
-      for (const id of sections.reverse()) {
+      let found = '';
+      for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= 200) {
-            setActiveSection(id);
+            found = id;
             break;
           }
         }
       }
+      setActiveSection(found);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -77,8 +86,15 @@ export function Navigation() {
           ))}
         </div>
 
-        {/* Right - Contact button */}
+        {/* Right - Scroll telemetry & Contact button */}
         <div className="flex items-center gap-4">
+          <span
+            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-ash border border-lead/80 px-2.5 py-1"
+            aria-hidden="true"
+          >
+            <span className="w-1 h-1 bg-cyan-trace" />
+            {String(scrollPercent).padStart(2, '0')}%
+          </span>
           <button
             onClick={() => handleNavClick('#contact')}
             className="hidden lg:block font-display text-[13px] font-medium uppercase tracking-wide border px-6 py-2.5 transition-all duration-300 hover:bg-highlight hover:border-highlight hover:text-ink"

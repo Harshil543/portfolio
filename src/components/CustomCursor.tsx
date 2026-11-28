@@ -1,101 +1,83 @@
-import { useEffect, useRef, useState } from 'react';
-import { useIsTouchDevice } from '@/hooks/useMediaQuery';
+import { useEffect, useRef } from 'react';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
+/**
+ * Subtle trailing ring that grows over interactive elements.
+ * Single rAF loop (paused when idle), refs only — no React re-renders per frame.
+ * Disabled for touch devices and reduced-motion users.
+ */
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const isTouch = useIsTouchDevice();
-  const [isHovering, setIsHovering] = useState(false);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const enabled = finePointer && !reduced;
 
   useEffect(() => {
-    if (isTouch) return;
+    if (!enabled) return;
+    const ring = ringRef.current;
+    if (!ring) return;
 
-    const cursor = cursorRef.current;
-    if (!cursor) return;
+    let x = -100;
+    let y = -100;
+    let tx = -100;
+    let ty = -100;
+    let hover = false;
+    let scale = 1;
+    let raf = 0;
 
-    let x = 0;
-    let y = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+    const tick = () => {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      const ts = hover ? 1.9 : 1;
+      scale += (ts - scale) * 0.18;
+      ring.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+      const moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 || Math.abs(ts - scale) > 0.01;
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
-    const animate = () => {
-      x += (targetX - x) * 0.15;
-      y += (targetY - y) * 0.15;
-
-      if (cursor) {
-        cursor.style.transform = `translate(${x - (isHovering ? 16 : 8)}px, ${y - (isHovering ? 16 : 8)}px)`;
-      }
-
-      requestAnimationFrame(animate);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX;
+      ty = e.clientY;
+      ring.style.opacity = '1';
+      kick();
     };
-
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('state-reveal')
-      ) {
-        setIsHovering(true);
-      }
-    };
-
-    const handleMouseOut = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.classList.contains('state-reveal')
-      ) {
-        setIsHovering(false);
+    const onOver = (e: Event) => {
+      const t = e.target as HTMLElement;
+      const next = !!t.closest('a, button, [role="button"], input, textarea, select');
+      if (next !== hover) {
+        hover = next;
+        kick();
       }
     };
+    const onLeave = () => (ring.style.opacity = '0');
 
-    window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseover', handleMouseOver);
-    document.addEventListener('mouseout', handleMouseOut);
-    const raf = requestAnimationFrame(animate);
-
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerover', onOver, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseover', handleMouseOver);
-      document.removeEventListener('mouseout', handleMouseOut);
       cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerover', onOver);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [isTouch, isHovering]);
+  }, [enabled]);
 
-  if (isTouch) return null;
+  if (!enabled) return null;
 
   return (
     <div
-      ref={cursorRef}
-      className="fixed top-0 left-0 pointer-events-none"
+      ref={ringRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] h-6 w-6 rounded-full opacity-0"
       style={{
-        zIndex: 9999,
-        width: isHovering ? 32 : 16,
-        height: isHovering ? 32 : 16,
-        transition: 'width 0.2s, height 0.2s',
+        border: '1px solid rgba(242,243,245,0.55)',
         mixBlendMode: 'difference',
+        transition: 'opacity 300ms ease, width 300ms, height 300ms',
       }}
-    >
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <line x1="8" y1="0" x2="8" y2="16" stroke="#D4AF37" strokeWidth="1" />
-        <line x1="0" y1="8" x2="16" y2="8" stroke="#D4AF37" strokeWidth="1" />
-      </svg>
-    </div>
+    />
   );
 }

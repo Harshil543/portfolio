@@ -1,172 +1,168 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { StaggeredTextReveal } from '@/components/StaggeredTextReveal';
-import { getMousePos } from '@/hooks/useMousePosition';
+import { HeroFloatingNodes } from '@/components/HeroFloatingNodes';
+import { useLocomotive } from '@/context/LocomotiveContext';
+import { gsap } from '@/lib/gsap';
+import { PROFILE } from '@/lib/site';
 
-export function HeroSection() {
-  const [coords, setCoords] = useState('X: 0.00 / Y: 0.00');
-  const rafRef = useRef<number>(0);
+const FOCUS = ['Agentic platforms', 'MCP servers', 'Python · FastAPI', 'GCP Cloud Run', 'Claude'];
+
+interface HeroSectionProps {
+  onNodePulse?: () => void;
+}
+
+export function HeroSection({ onNodePulse }: HeroSectionProps) {
+  const { scrollTo } = useLocomotive();
+  const sectionRef = useRef<HTMLElement>(null);
+  const firstNameRef = useRef<HTMLSpanElement>(null);
+  const lastNameRef = useRef<HTMLSpanElement>(null);
+  const metaTopRef = useRef<HTMLDivElement>(null);
+  const metaBottomRef = useRef<HTMLDivElement>(null);
+  const nodesWrapRef = useRef<HTMLDivElement>(null);
+  const scrollCueRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const updateCoords = () => {
-      const pos = getMousePos();
-      setCoords(
-        `X: ${pos.normX.toFixed(2)} / Y: ${pos.normY.toFixed(2)}`
-      );
-      rafRef.current = requestAnimationFrame(updateCoords);
-    };
-    rafRef.current = requestAnimationFrame(updateCoords);
-    return () => cancelAnimationFrame(rafRef.current);
+    if (!sectionRef.current) return;
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px) and (min-height: 660px)',
+        isMobile: '(max-width: 1023px), (max-height: 659px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktop, reduceMotion } = context.conditions || {};
+        if (reduceMotion) return;
+
+        if (isDesktop) {
+          // Short cinematic pin: the camera flies into the sculpture while the name parts.
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: '+=60%',
+              pin: true,
+              scrub: 0.6,
+              refreshPriority: 100,
+            },
+          });
+          tl.to(scrollCueRef.current, { opacity: 0, duration: 0.2 }, 0)
+            .to(metaTopRef.current, { y: -24, opacity: 0, duration: 0.4 }, 0.05)
+            .to(metaBottomRef.current, { y: 24, opacity: 0, duration: 0.45 }, 0.05)
+            .to(nodesWrapRef.current, { scale: 1.15, opacity: 0, duration: 0.6 }, 0.05)
+            .to(firstNameRef.current, { xPercent: -14, opacity: 0, ease: 'power1.in', duration: 0.85 }, 0.1)
+            .to(lastNameRef.current, { xPercent: 14, opacity: 0, ease: 'power1.in', duration: 0.85 }, 0.1);
+        } else {
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 0.5,
+                refreshPriority: 100,
+              },
+            })
+            .to([firstNameRef.current, lastNameRef.current], { y: -48, opacity: 0.1, duration: 1 }, 0)
+            .to([metaTopRef.current, metaBottomRef.current, scrollCueRef.current], { opacity: 0, duration: 0.6 }, 0);
+        }
+      },
+      sectionRef
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[700px] overflow-hidden flex items-center justify-center"
-      style={{ height: '100vh', backgroundColor: '#0A0A0A', zIndex: 2 }}
+      ref={sectionRef}
+      aria-label="Introduction"
+      className="relative z-[2] flex w-full items-end overflow-hidden lg:items-center"
+      style={{ height: '100svh', minHeight: 640 }}
     >
-      {/* Video background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.35, zIndex: 0 }}
-      >
-        <source src="/videos/hero-loop.mp4" type="video/mp4" />
-      </video>
-
-      {/* Gradient overlay */}
+      {/* Legibility wash: darker on the text side, open on the sculpture side */}
       <div
-        className="absolute inset-0"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
-          zIndex: 1,
           background:
-            'linear-gradient(to bottom, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.3) 50%, rgba(10,10,10,1) 100%)',
+            'linear-gradient(90deg, rgb(var(--c-bg) / 0.72) 0%, rgb(var(--c-bg) / 0.35) 45%, rgb(var(--c-bg) / 0) 70%), linear-gradient(0deg, rgb(var(--c-bg) / 0.75) 0%, rgb(var(--c-bg) / 0.3) 45%, transparent 65%)',
         }}
       />
 
-      {/* Blueprint corner brackets */}
-      <div className="absolute inset-12 pointer-events-none" style={{ zIndex: 2 }}>
-        {/* Top-left */}
-        <div className="corner-bracket corner-bracket-tl bracket-pulse" />
-        {/* Top-right */}
-        <div className="corner-bracket corner-bracket-tr bracket-pulse bracket-pulse-delay-1" />
-        {/* Bottom-left */}
-        <div className="corner-bracket corner-bracket-bl bracket-pulse bracket-pulse-delay-2" />
-        {/* Bottom-right */}
-        <div className="corner-bracket corner-bracket-br bracket-pulse bracket-pulse-delay-3" />
+      <div ref={nodesWrapRef} className="pointer-events-none absolute inset-0 z-[3]" style={{ willChange: 'transform, opacity' }}>
+        <HeroFloatingNodes onNodePulse={onNodePulse} />
       </div>
 
-      {/* Section number */}
-      <div className="absolute top-12 left-12 flex items-center gap-2" style={{ zIndex: 3 }} aria-hidden="true">
-        <span className="w-1 h-1 bg-highlight" />
-        <span className="font-mono text-[11px] text-highlight tracking-wider">00</span>
-      </div>
+      <div className="container-x relative z-[4] pb-28 pt-11 lg:pb-0">
+        <div ref={metaTopRef} className="fade-up" style={{ animationDelay: '0.15s' }}>
+          <span className="eyebrow">{PROFILE.role}</span>
+        </div>
 
-      {/* Coordinate label */}
-      <div
-        className="absolute top-12 right-12 font-mono text-[10px] tracking-wider"
-        style={{ zIndex: 3, color: 'rgba(138,138,138,0.25)' }}
-        aria-hidden="true"
-      >
-        {coords}
-      </div>
-
-      {/* Main content */}
-      <div className="relative text-center" style={{ zIndex: 3 }}>
-        {/* Name */}
-        <h1 className="font-display font-bold uppercase text-pure-white"
-          style={{
-            fontSize: 'clamp(48px, 8vw, 96px)',
-            lineHeight: 0.85,
-            letterSpacing: '-0.04em',
-          }}
+        <h1
+          className="h-display mt-6 flex flex-col"
+          style={{ fontSize: 'clamp(60px, 11.2vw, 184px)' }}
+          aria-label={PROFILE.name}
         >
-          <span className="block md:hidden">
-            <span className="block">
-              <StaggeredTextReveal mode="character" triggerOnLoad delay={0.3} staggerDelay={0.02}>
-                HARSHIL
-              </StaggeredTextReveal>
-            </span>
-            <span className="block">
-              <StaggeredTextReveal mode="character" triggerOnLoad delay={0.3} staggerDelay={0.02}>
-                SONDAGAR
-              </StaggeredTextReveal>
-            </span>
+          <span ref={firstNameRef} className="block" style={{ willChange: 'transform, opacity' }}>
+            <StaggeredTextReveal mode="character" triggerOnLoad delay={0.25} staggerDelay={0.025}>
+              {PROFILE.firstName}
+            </StaggeredTextReveal>
           </span>
-          <span className="hidden md:block">
-            <StaggeredTextReveal mode="character" triggerOnLoad delay={0.3} staggerDelay={0.02}>
-              HARSHIL SONDAGAR
+          <span
+            ref={lastNameRef}
+            className="block"
+            style={{ willChange: 'transform, opacity', color: 'rgb(var(--c-fg-3))' }}
+          >
+            <StaggeredTextReveal mode="character" triggerOnLoad delay={0.4} staggerDelay={0.025}>
+              {PROFILE.lastName}
             </StaggeredTextReveal>
           </span>
         </h1>
 
-        {/* Role subtitle */}
-        <div
-          className="mt-6 opacity-0 animate-fade-in"
-          style={{
-            animationDelay: '1.5s',
-            animationFillMode: 'forwards',
-          }}
-        >
-          <p
-            className="font-display uppercase text-ash"
-            style={{
-              fontSize: 'clamp(11px, 1.2vw, 13px)',
-              letterSpacing: '0.2em',
-            }}
-          >
-            FORWARD DEPLOYED &amp; FULL STACK ENGINEER
+        <div ref={metaBottomRef} className="mt-8 max-w-[560px] lg:mt-10">
+          <p className="lead fade-up" style={{ animationDelay: '0.9s' }}>
+            I design and ship <span className="text-fg">agentic platforms</span>, MCP integrations and production web
+            systems — from Python &amp; FastAPI services to refined React interfaces.
           </p>
-        </div>
 
-        {/* Location badge */}
-        <div
-          className="mt-8 inline-flex items-center gap-3 opacity-0 animate-fade-in"
-          style={{
-            animationDelay: '1.7s',
-            animationFillMode: 'forwards',
-          }}
-        >
-          <span className="w-1.5 h-1.5 bg-highlight" />
-          <span
-            className="font-mono text-ash border border-lead px-4 py-2"
-            style={{ fontSize: '12px' }}
-          >
-            Ahmedabad, Gujarat, India
-          </span>
+          <div className="fade-up mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: '1.05s' }}>
+            <button type="button" className="btn btn-primary" onClick={() => scrollTo('#projects')}>
+              View selected work
+              <ArrowRight className="btn-arrow h-4 w-4" strokeWidth={2} />
+            </button>
+            <button type="button" className="btn btn-secondary glass-control" onClick={() => scrollTo('#contact')}>
+              Get in touch
+            </button>
+          </div>
+
+          <div className="fade-up mt-10 hidden flex-wrap items-center gap-2 sm:flex" style={{ animationDelay: '1.2s' }}>
+            {FOCUS.map((f) => (
+              <span key={f} className="chip">
+                {f}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Location + scroll cue */}
       <div
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 scroll-bob"
-        style={{ zIndex: 3 }}
+        ref={scrollCueRef}
+        className="fade-up absolute bottom-28 right-[var(--gutter)] z-[4] hidden items-center gap-4 md:flex"
+        style={{ animationDelay: '1.4s' }}
       >
-        <div className="flex items-center">
-          <span className="w-1 h-1 bg-ash" style={{ opacity: 0.3 }} />
-          <div className="w-20 h-px bg-ash" style={{ opacity: 0.3 }} />
-          <span className="w-1 h-1 bg-ash" style={{ opacity: 0.3 }} />
-        </div>
-        <span
-          className="font-mono uppercase text-[10px] tracking-[0.15em]"
-          style={{ color: 'rgba(138,138,138,0.4)' }}
-        >
-          SCROLL TO EXPLORE
+        <span className="meta inline-flex items-center gap-1.5">
+          <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} />
+          {PROFILE.location}
+        </span>
+        <span className="relative block h-10 w-px overflow-hidden bg-white/10" aria-hidden="true">
+          <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-fg-2" />
         </span>
       </div>
-
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-          animation: fadeIn 0.8s ease forwards;
-        }
-      `}</style>
     </section>
   );
 }
