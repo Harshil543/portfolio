@@ -3,6 +3,15 @@ import { Boxes, Cloud, Code2, Layers3, Network } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 import { getMousePos } from '@/hooks/useMousePosition';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { APP_COLORS } from '@/lib/site';
+
+const POD_COLORS: Record<string, string> = {
+  stack: APP_COLORS.hero,
+  mcp: APP_COLORS.skills,
+  agents: APP_COLORS.experience,
+  python: APP_COLORS.about,
+  cloud: APP_COLORS.mail,
+};
 
 interface HeroFloatingNodesProps {
   onNodePulse?: () => void;
@@ -116,12 +125,11 @@ export function HeroFloatingNodes({ onNodePulse }: HeroFloatingNodesProps) {
                 </span>
               ) : (
                 Icon && (
-                  <span className="surface-raised flex h-9 w-9 items-center justify-center !rounded-[11px]">
-                    <Icon
-                      className="h-[18px] w-[18px] transition-colors duration-300"
-                      strokeWidth={1.6}
-                      style={{ color: isActive ? 'rgb(var(--c-accent-2))' : 'rgb(var(--c-fg-2))' }}
-                    />
+                  <span
+                    className="flex h-9 w-9 items-center justify-center rounded-[10px] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_12px_-6px_rgba(0,0,0,0.7)]"
+                    style={{ background: POD_COLORS[node.id] }}
+                  >
+                    <Icon className="h-[18px] w-[18px] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)]" strokeWidth={1.9} />
                   </span>
                 )
               )}
